@@ -4,7 +4,8 @@
 -- context, served by Foresight Labs in the Netherlands with memory-only
 -- zero data retention. See https://nodecode.ai/docs/cyber
 --
--- The HTTP call goes through the http extension (pgsql-http).
+-- The HTTP call goes through the http extension (pgsql-http), which
+-- provides the http() function, the http_request type and http_headers().
 
 CREATE FUNCTION nodecode_ask(
     prompt text,
@@ -16,8 +17,10 @@ RETURNS text
 AS $$
     SELECT (r).content::jsonb -> 'choices' -> 0 -> 'message' ->> 'content'
     FROM (
-        SELECT http_post(
+        SELECT http(ROW(
+            'POST'::http_method,
             'https://api.nodecode.ai/v1/chat/completions',
+            http_headers('Authorization', 'Bearer ' || api_key),
             'application/json',
             json_build_object(
                 'model', model,
@@ -25,9 +28,8 @@ AS $$
                     json_build_object('role', 'user', 'content', prompt)
                 ),
                 'max_tokens', max_tokens
-            )::text,
-            ARRAY[http_header('Authorization', 'Bearer ' || api_key)]
-        ) AS r
+            )::text
+        )::http_request) AS r
     ) AS s;
 $$ LANGUAGE sql VOLATILE;
 
