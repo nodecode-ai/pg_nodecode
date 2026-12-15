@@ -1,0 +1,49 @@
+{
+   "name": "pg_nodecode",
+   "abstract": "Ask Nodecode Cyber v1 about a query from SQL",
+   "description": "pg_nodecode adds a single SQL function, nodecode_ask(), that sends a prompt to the Nodecode Cyber v1 chat completions API and returns the model's answer. Cyber v1 is an abliterated DeepSeek V4.1 Flash 1214 with 1M tokens of context, served by Foresight Labs in the Netherlands with memory-only zero data retention. It builds on the pgsql-http extension for the HTTP call, so the database needs no other client.",
+   "version": "1.0.0",
+   "maintainer": [
+      "Foresight Labs <hi@nodecode.ai>"
+   ],
+   "license": "mit",
+   "tags": [
+      "llm",
+      "ai",
+      "api",
+      "http",
+      "deepseek",
+      "nodecode"
+   ],
+   "release_status": "stable",
+   "provides": {
+      "nodecode": {
+         "abstract": "Ask Nodecode Cyber v1 from SQL",
+         "file": "sql/nodecode--1.0.0.sql",
+         "docfile": "doc/nodecode.md",
+         "version": "1.0.0"
+      }
+   },
+   "prereqs": {
+      "runtime": {
+         "requires": {
+            "PostgreSQL": "13.0.0",
+            "http": "1.0.0"
+         }
+      }
+   },
+   "resources": {
+      "homepage": "https://nodecode.ai/",
+      "bugtracker": {
+         "web": "https://github.com/nodecode-ai/pg_nodecode/issues"
+      },
+      "repository": {
+         "url": "https://github.com/nodecode-ai/pg_nodecode.git",
+         "web": "https://github.com/nodecode-ai/pg_nodecode"
+      }
+   },
+   "meta-spec": {
+      "version": "1.0.0",
+      "url": "https://pgxn.org/meta/spec.txt"
+   }
+}

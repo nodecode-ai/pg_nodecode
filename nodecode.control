@@ -1,0 +1,5 @@
+# nodecode extension
+comment = 'Ask Nodecode Cyber v1 from SQL'
+default_version = '1.0.0'
+requires = 'http'
+relocatable = true
